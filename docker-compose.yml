@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: meetzy
+      POSTGRES_USER: meetzy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_this_pg_password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meetzy -d meetzy"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      APP_DOMAIN: ${APP_DOMAIN:-meetzy.in}
+      DATABASE_URL: postgresql+psycopg://meetzy:${POSTGRES_PASSWORD:-change_this_pg_password}@postgres:5432/meetzy
+      JWT_SECRET: ${JWT_SECRET}
+      ENABLE_DEMO_MODE: ${ENABLE_DEMO_MODE:-false}
+      ENABLE_SEED_DATA: ${ENABLE_SEED_DATA:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://meetzy.in}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET}
+      RAZORPAYX_ACCOUNT_NUMBER: ${RAZORPAYX_ACCOUNT_NUMBER:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+      MSG91_AUTH_KEY: ${MSG91_AUTH_KEY:-}
+      MSG91_TEMPLATE_ID: ${MSG91_TEMPLATE_ID:-}
+      PRIVATE_UPLOAD_DIR: /app/private_uploads
+    volumes:
+      - kyc_uploads:/app/private_uploads
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pg_data:
+  kyc_uploads:

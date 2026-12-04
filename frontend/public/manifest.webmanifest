@@ -1,0 +1,18 @@
+{
+  "name": "Meetzy — Platonic Companionship Marketplace",
+  "short_name": "Meetzy",
+  "description": "Book verified 18+ platonic companions in Jagdalpur for coffee, movies, city walks, festivals, and wedding plus-ones.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F0",
+  "theme_color": "#E85D8F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

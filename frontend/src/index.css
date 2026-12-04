@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  /* Official Brand Palette: MIDNIGHT PLUM + ROSE PINK + WARM IVORY */
+  --color-midnight-plum: #241329;
+  --color-deep-plum: #321A35;
+  --color-rose-pink: #E85D8F;
+  --color-rose-pink-hover: #CF4779;
+  --color-soft-rose: #F4A6B8;
+  --color-warm-ivory: #FFF8F0;
+  --color-muted-mauve: #A88A9B;
+  --color-light-blush: #FCE8EE;
+  --color-champagne-gold: #D6AD72;
+  --color-white: #FFFFFF;
+
+  /* Neutrals */
+  --color-text-dark: #241329;
+  --color-text-secondary: #806B78;
+  --color-border-light: #EADDE3;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #E85D8F, #F4A6B8);
+  --gradient-premium: linear-gradient(135deg, #241329, #482849);
+  --gradient-soft: linear-gradient(135deg, #FFF8F0, #FCE8EE);
+
+  /* Semantic Light Theme Tokens (Default) */
+  --bg-light: #FFF8F0;
+  --bg-dark: #1A0D1E;
+  --surface-light: #FFFFFF;
+  --surface-dark: #241329;
+  --surface-alt-light: #FCE8EE;
+  --surface-alt-dark: #321A35;
+
+  --ink-light: #241329;
+  --ink-dark: #FFF8F0;
+  --muted-light: #806B78;
+  --muted-dark: #C9B0BE;
+  --line-light: #EADDE3;
+  --line-dark: #482849;
+
+  --accent: #E85D8F;
+  --accent-hover: #CF4779;
+  --accent-ink: #FFFFFF;
+  --soft-rose: #F4A6B8;
+  --gold: #D6AD72;
+  --gold-soft-light: #FBF3E4;
+  --gold-soft-dark: #3C2C18;
+
+  --danger-light: #B91C1C;
+  --danger-dark: #FCA5A5;
+  --danger-bg-light: #FEF2F2;
+  --danger-bg-dark: #451A1A;
+  --success-light: #166534;
+  --success-dark: #86EFAC;
+  --success-bg-light: #ECFDF5;
+  --success-bg-dark: #143326;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-alt: var(--surface-alt-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --gold-soft: var(--gold-soft-light);
+  --danger: var(--danger-light);
+  --danger-bg: var(--danger-bg-light);
+  --success: var(--success-light);
+  --success-bg: var(--success-bg-light);
+
+  /* Legacy alias mappings so no component ever falls back to stale hues */
+  --peach: var(--accent);
+  --peach-ink: var(--accent-ink);
+  --lilac: var(--surface-alt);
+  --mint: var(--success-bg);
+  --butter: var(--gold-soft);
+
+  accent-color: #E85D8F;
+  scrollbar-color: var(--color-muted-mauve) var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --line: var(--line-dark);
+    --gold-soft: var(--gold-soft-dark);
+    --danger: var(--danger-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --success: var(--success-dark);
+    --success-bg: var(--success-bg-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --gold-soft: light-dark(var(--gold-soft-light), var(--gold-soft-dark));
+    --danger: light-dark(var(--danger-light), var(--danger-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --success: light-dark(var(--success-light), var(--success-dark));
+    --success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-rose-pink);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background: var(--color-rose-pink);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(36, 19, 41, 0.35);
+}
+
+/* Official Gradient & Button Utilities */
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.bg-gradient-premium {
+  background: var(--gradient-premium);
+}
+
+.bg-gradient-soft {
+  background: var(--gradient-soft);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bg-gradient-soft {
+    background: linear-gradient(135deg, #241329, #321A35);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bg-gradient-soft {
+  background: linear-gradient(135deg, #241329, #321A35);
+}
+
+.btn-rose {
+  background-color: var(--color-rose-pink);
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 6px 18px -6px rgba(232, 93, 143, 0.55);
+}
+
+.btn-rose:hover:not(:disabled) {
+  background-color: var(--color-rose-pink-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(207, 71, 121, 0.65);
+}
+
+.btn-outline-plum {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  background-color: transparent;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.btn-outline-plum:hover:not(:disabled) {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+/* Native <dialog> top-layer scroll containment & backdrop */
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  padding: 0;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  box-shadow: 0 30px 80px -20px rgba(36, 19, 41, 0.55);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(36, 19, 41, 0.68);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Semantic form controls */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 0.625rem 0.875rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-rose-pink);
+  box-shadow: 0 0 0 3px rgba(232, 93, 143, 0.16);
+  outline: none;
+}
+
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: var(--danger);
+}
+
+/* Chat bubble shapes */
+.bubble-tail-left {
+  border-radius: 1.25rem 1.25rem 1.25rem 0.35rem;
+}
+
+.bubble-tail-right {
+  border-radius: 1.25rem 1.25rem 0.35rem 1.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+  .float-slow-delay-1 {
+    animation: floatSlow 6s ease-in-out infinite;
+    animation-delay: -2s;
+  }
+  .float-slow-delay-2 {
+    animation: floatSlow 6s ease-in-out infinite;
+    animation-delay: -4s;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (forced-colors: active) {
+  .card,
+  dialog {
+    border: 2px solid CanvasText;
+  }
+}

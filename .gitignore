@@ -1,0 +1,18 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Backend
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/meetzy.db
+backend/tests/test_meetzy.db
+backend/private_uploads/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
